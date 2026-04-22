@@ -5,50 +5,292 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mastermind</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial; background: #f0f0f0; padding: 20px; }
-        h1 { text-align: center; font-size: 48px; margin-bottom: 30px; }
-        .container { display: flex; justify-content: center; gap: 40px; max-width: 1200px; margin: 0 auto; }
-        .left-panel { display: flex; flex-direction: column; gap: 20px; }
-        .colors-grid { display: grid; grid-template-columns: repeat(2, 60px); gap: 10px; }
-        .color-btn { width: 60px; height: 60px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; background-size: cover; }
-        .color-btn.selected { border-color: #333; box-shadow: 0 0 10px rgba(0,0,0,0.3); }
-        .colors-section, .current-guess, .code-panel { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        h2 { font-size: 18px; margin-bottom: 15px; text-align: center; }
-        .guess-row { display: flex; gap: 10px; justify-content: center; }
-        .guess-slot { width: 60px; height: 60px; border-radius: 50%; background-image: url('obrazki/0a.png'); background-size: cover; cursor: pointer; border: 2px solid #ccc; }
-        button { width: 100%; padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 10px; }
-        .submit-btn { background: #51cf66; color: white; }
-        .submit-btn:hover { background: #40c057; }
-        .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
-        .new-game-btn { background: #4dabf7; color: white; }
-        .new-game-btn:hover { background: #339af0; }
-        .right-panel { display: flex; flex-direction: column; gap: 10px; max-height: 600px; overflow-y: auto; }
-        .game-board { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; gap: 15px; align-items: center; }
-        .board-row { display: flex; gap: 8px; }
-        .board-slot { width: 50px; height: 50px; border-radius: 50%; background-image: url('obrazki/0a.png'); background-size: contain; }
-        .feedback { display: flex; flex-direction: column; gap: 3px; }
-        .feedback-row { display: flex; gap: 3px; }
-        .peg { width: 15px; height: 15px; border-radius: 50%; }
-        .peg.black { background: #000; }
-        .peg.white { background: #fff; border: 1px solid #999; }
-        .peg.empty { background: #ddd; }
-        .code-panel { display: none; text-align: center; }
-        .code-panel.show { display: block; }
-        .code-row { display: flex; gap: 10px; justify-content: center; }
-        .code-slot { width: 60px; height: 60px; border-radius: 50%; background-size: contain; }
-        .game-message { text-align: center; padding: 10px; border-radius: 5px; font-weight: bold; font-size: 16px; display: none; margin: 10px 0; }
-        .game-message.show { display: block; }
-        .game-message.win { background: #d3f9d8; color: #2f5233; }
-        .game-message.lose { background: #ffe0e0; color: #5f2c2c; }
-        .feedback-text { background: #fff3cd; padding: 10px; border-radius: 5px; margin: 10px 0; text-align: center; font-weight: bold; display: none; }
-        .feedback-text.show { display: block; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* LEWA STRONA */
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .colors-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .colors-section h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .colors-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .color-btn {
+            width: 60px;
+            height: 60px;
+            border: 3px solid transparent;
+            border-radius: 50%;
+            cursor: pointer;
+            background-size: contain;
+            transition: all 0.2s;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .color-btn.selected {
+            border-color: #333;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .current-guess {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .current-guess h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .guess-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .guess-slot {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-size: contain;
+            cursor: pointer;
+            background-image: url('obrazki/0a.png');
+            border: 2px solid #ccc;
+            transition: all 0.2s;
+        }
+
+        .guess-slot:hover {
+            border-color: #999;
+        }
+
+        .clear-btn {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.2s;
+        }
+
+        .clear-btn:hover {
+            background-color: #ff5252;
+        }
+
+        .submit-btn {
+            margin-top: 10px;
+            width: 100%;
+            padding: 10px;
+            background-color: #51cf66;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #40c057;
+        }
+
+        .submit-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* PRAWA STRONA */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .game-board {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .board-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .board-slot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-image: url('obrazki/0a.png');
+            background-size: contain;
+        }
+
+        .feedback {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            align-items: center;
+        }
+
+        .feedback-row {
+            display: flex;
+            gap: 3px;
+        }
+
+        .peg {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+        }
+
+        .peg.empty {
+            background-color: #ddd;
+        }
+
+        .peg.black {
+            background-color: #000;
+        }
+
+        .peg.white {
+            background-color: #fff;
+            border: 1px solid #999;
+        }
+
+        .code-panel {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            display: none;
+        }
+
+        .code-panel.show {
+            display: block;
+        }
+
+        .code-panel h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .code-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .code-slot {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-size: contain;
+        }
+
+        .game-message {
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 16px;
+            display: none;
+        }
+
+        .game-message.show {
+            display: block;
+        }
+
+        .game-message.win {
+            background-color: #d3f9d8;
+            color: #2f5233;
+        }
+
+        .game-message.lose {
+            background-color: #ffe0e0;
+            color: #5f2c2c;
+        }
+
+        .new-game-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #4dabf7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+
+        .new-game-btn:hover {
+            background-color: #339af0;
+        }
     </style>
 </head>
 <body>
-    <h1>MASTERMIND</h1>
+    <div class="title">MASTERMIND</div>
 
     <div class="container">
+        <!-- LEWA STRONA -->
         <div class="left-panel">
             <div class="colors-section">
                 <h2>Wybierz kolor</h2>
@@ -72,14 +314,17 @@
                     <div class="guess-slot" data-position="2"></div>
                     <div class="guess-slot" data-position="3"></div>
                 </div>
+                <button class="clear-btn">Wyczyść</button>
                 <button class="submit-btn">Zatwierdź</button>
             </div>
         </div>
 
+        <!-- PRAWA STRONA -->
         <div class="right-panel">
             <div id="gameBoards"></div>
-            <div class="feedback-text" id="feedbackText"></div>
+            
             <div class="game-message" id="gameMessage"></div>
+
             <div class="code-panel" id="codePanel">
                 <h2>Kod do odgadnięcia:</h2>
                 <div class="code-row">
@@ -89,177 +334,248 @@
                     <div class="code-slot" style="background-image: url('obrazki/0a.png')"></div>
                 </div>
             </div>
+
             <button class="new-game-btn" id="newGameBtn">Nowa gra</button>
         </div>
     </div>
 
     <script>
-        var COLORS = ['0a', '1', '2', '3', '4', '5', '6', '7', '8'];
-        var secretCode = [];
-        var guesses = [];
-        var selectedColor = null;
-        var currentGuess = [0, 0, 0, 0];
-        var gameOver = false;
+        const COLORS = ['0a', '1', '2', '3', '4', '5', '6', '7', '8'];
+        const secretCode = [];
+        const guesses = [];
+        const feedbacks = [];
+        let selectedColor = null;
+        let currentGuess = [0, 0, 0, 0];
+        let gameOver = false;
 
-        // Wymyśl kod
-        function stworzKod() {
-            secretCode = [];
-            while (secretCode.length < 4) {
-                var num = Math.floor(Math.random() * 8) + 1;
-                var found = false;
-                for (var i = 0; i < secretCode.length; i++) {
-                    if (secretCode[i] === num) {
-                        found = true;
-                    }
-                }
-                if (!found) {
-                    secretCode.push(num);
-                }
+        // Generuj losowy kod
+        function generateSecretCode() {
+            secretCode.length = 0;
+            for (let i = 0; i < 4; i++) {
+                secretCode.push(Math.floor(Math.random() * 8) + 1);
             }
         }
 
-        // Policz feedback
-        function policzFeedback(guess) {
-            var black = 0;
-            var white = 0;
-            var sec = [];
-            var gue = [];
-            for (var i = 0; i < 4; i++) {
-                sec[i] = secretCode[i];
-                gue[i] = guess[i];
-            }
-            for (var i = 0; i < 4; i++) {
-                if (gue[i] === sec[i]) {
-                    black = black + 1;
-                    gue[i] = -1;
-                    sec[i] = -1;
-                }
-            }
-            for (var i = 0; i < 4; i++) {
-                if (gue[i] > 0) {
-                    for (var j = 0; j < 4; j++) {
-                        if (sec[j] === gue[i]) {
-                            white = white + 1;
-                            sec[j] = -1;
-                            break;
-                        }
-                    }
-                }
-            }
-            return { black: black, white: white };
-        }
-
-        // Pokaż mój wybór
-        function pokazMojWybor() {
-            var slots = document.querySelectorAll('.guess-slot');
-            for (var i = 0; i < 4; i++) {
-                slots[i].style.backgroundImage = 'url(\'obrazki/' + COLORS[currentGuess[i]] + '.png\')';
-            }
-        }
-
-        // Pokaż kod
-        function pokazKod() {
-            var slots = document.querySelectorAll('.code-slot');
-            for (var i = 0; i < 4; i++) {
-                slots[i].style.backgroundImage = 'url(\'obrazki/' + COLORS[secretCode[i]] + '.png\')';
-            }
-            document.getElementById('codePanel').className = 'code-panel show';
-            document.querySelector('.submit-btn').disabled = true;
-        }
-
-        // Pokaż historię prób
-        function pokazHistorie() {
-            var html = '';
-            for (var i = 0; i < 9; i++) {
-                html = html + '<div class="game-board"><div class="board-row">';
-                if (i < guesses.length) {
-                    for (var j = 0; j < 4; j++) {
-                        html = html + '<div class="board-slot" style="background-image: url(\'obrazki/' + COLORS[guesses[i][j]] + '.png\')"></div>';
-                    }
-                } else {
-                    for (var j = 0; j < 4; j++) {
-                        html = html + '<div class="board-slot"></div>';
-                    }
-                }
-                html = html + '</div></div>';
-            }
-            document.getElementById('gameBoards').innerHTML = html;
-        }
-
-        // Wybór koloru
-        var buttons = document.querySelectorAll('.color-btn');
-        for (var idx = 0; idx < buttons.length; idx++) {
-            buttons[idx].addEventListener('click', function() {
-                selectedColor = parseInt(this.dataset.color);
-                for (var k = 0; k < buttons.length; k++) {
-                    buttons[k].classList.remove('selected');
-                }
+        // Ustaw eventy na kolorach
+        document.querySelectorAll('.color-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
                 this.classList.add('selected');
+                selectedColor = parseInt(this.dataset.color);
             });
-        }
+        });
 
-        // Wybór slotu
-        var slots = document.querySelectorAll('.guess-slot');
-        for (var idx = 0; idx < slots.length; idx++) {
-            slots[idx].addEventListener('click', function() {
+        // Ustaw eventy na slotach
+        document.querySelectorAll('.guess-slot').forEach(slot => {
+            slot.addEventListener('click', function() {
                 if (selectedColor && !gameOver) {
-                    var pos = parseInt(this.dataset.position);
-                    currentGuess[pos] = selectedColor;
-                    pokazMojWybor();
+                    const position = parseInt(this.dataset.position);
+                    currentGuess[position] = selectedColor;
+                    updateCurrentGuessDisplay();
                 }
             });
-        }
+        });
 
-        // Zatwierdź
+        // Wyczyść przycisk
+        document.querySelector('.clear-btn').addEventListener('click', function() {
+            currentGuess = [0, 0, 0, 0];
+            updateCurrentGuessDisplay();
+        });
+
+        // Zatwierdź przycisk
         document.querySelector('.submit-btn').addEventListener('click', function() {
-            var ok = true;
-            for (var i = 0; i < 4; i++) {
-                if (currentGuess[i] === 0) {
-                    ok = false;
-                }
-            }
-            if (!ok) {
+            if (currentGuess.includes(0)) {
                 alert('Uzupełnij wszystkie pola!');
                 return;
             }
-
-            var nowy = [];
-            for (var i = 0; i < 4; i++) {
-                nowy[i] = currentGuess[i];
-            }
-            guesses.push(nowy);
-
-            var fb = policzFeedback(nowy);
-            var tekst = 'Próba ' + guesses.length + ': czarne=' + fb.black + ', białe=' + fb.white;
-            document.getElementById('feedbackText').textContent = tekst;
-            document.getElementById('feedbackText').className = 'feedback-text show';
-
-            pokazHistorie();
-
-            if (fb.black === 4) {
-                gameOver = true;
-                document.getElementById('gameMessage').textContent = 'Wygrałeś!';
-                document.getElementById('gameMessage').className = 'game-message show win';
-                pokazKod();
-            } else if (guesses.length >= 9) {
-                gameOver = true;
-                document.getElementById('gameMessage').textContent = 'Przegrałeś!';
-                document.getElementById('gameMessage').className = 'game-message show lose';
-                pokazKod();
-            }
-
-            currentGuess = [0, 0, 0, 0];
-            pokazMojWybor();
+            submitGuess();
         });
 
         // Nowa gra
         document.getElementById('newGameBtn').addEventListener('click', function() {
-            location.reload();
+            startNewGame();
         });
 
-        stworzKod();
-        pokazMojWybor();
-        pokazHistorie();
+        function updateCurrentGuessDisplay() {
+            document.querySelectorAll('.guess-slot').forEach((slot, index) => {
+                const color = currentGuess[index];
+                slot.style.backgroundImage = `url('obrazki/${COLORS[color]}.png')`;
+            });
+        }
+
+        function submitGuess() {
+            if (gameOver) return;
+
+            guesses.push([...currentGuess]);
+            const feedback = calculateFeedback([...currentGuess], secretCode);
+            feedbacks.push(feedback);
+
+            updateBoardDisplay();
+            
+            // Sprawdzanie warunku wygranej
+            if (feedback.blackPegs === 4) {
+                endGame(true);
+            } else if (guesses.length >= 9) {
+                endGame(false);
+            }
+
+            currentGuess = [0, 0, 0, 0];
+            updateCurrentGuessDisplay();
+        }
+
+        function calculateFeedback(guess, secret) {
+            let blackPegs = 0;
+            let whitePegs = 0;
+            const secretCopy = [...secret];
+            const guessCopy = [...guess];
+
+            // Czarne kółka (prawidłowy kolor i pozycja)
+            for (let i = 0; i < 4; i++) {
+                if (guessCopy[i] === secretCopy[i]) {
+                    blackPegs++;
+                    guessCopy[i] = -1;
+                    secretCopy[i] = -1;
+                }
+            }
+
+            // Białe kółka (prawidłowy kolor, zła pozycja)
+            for (let i = 0; i < 4; i++) {
+                if (guessCopy[i] !== -1) {
+                    if (secretCopy.includes(guessCopy[i])) {
+                        whitePegs++;
+                        const idx = secretCopy.indexOf(guessCopy[i]);
+                        secretCopy[idx] = -1;
+                    }
+                }
+            }
+
+            return { blackPegs, whitePegs };
+        }
+
+        function updateBoardDisplay() {
+            const gameBoards = document.getElementById('gameBoards');
+            gameBoards.innerHTML = '';
+
+            for (let i = 0; i < 9; i++) {
+                const boardDiv = document.createElement('div');
+                boardDiv.className = 'game-board';
+
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'board-row';
+
+                if (i < guesses.length) {
+                    for (let j = 0; j < 4; j++) {
+                        const slot = document.createElement('div');
+                        slot.className = 'board-slot';
+                        slot.style.backgroundImage = `url('obrazki/${COLORS[guesses[i][j]]}.png')`;
+                        rowDiv.appendChild(slot);
+                    }
+
+                    const feedbackDiv = document.createElement('div');
+                    feedbackDiv.className = 'feedback';
+
+                    const feedback = feedbacks[i];
+                    const pegsArray = [];
+
+                    for (let k = 0; k < feedback.blackPegs; k++) {
+                        pegsArray.push('black');
+                    }
+                    for (let k = 0; k < feedback.whitePegs; k++) {
+                        pegsArray.push('white');
+                    }
+                    for (let k = 0; k < 4 - feedback.blackPegs - feedback.whitePegs; k++) {
+                        pegsArray.push('empty');
+                    }
+
+                    const row1 = document.createElement('div');
+                    row1.className = 'feedback-row';
+                    const row2 = document.createElement('div');
+                    row2.className = 'feedback-row';
+
+                    for (let k = 0; k < 2; k++) {
+                        const peg = document.createElement('div');
+                        peg.className = `peg ${pegsArray[k]}`;
+                        row1.appendChild(peg);
+                    }
+                    for (let k = 2; k < 4; k++) {
+                        const peg = document.createElement('div');
+                        peg.className = `peg ${pegsArray[k]}`;
+                        row2.appendChild(peg);
+                    }
+
+                    feedbackDiv.appendChild(row1);
+                    feedbackDiv.appendChild(row2);
+
+                    boardDiv.appendChild(rowDiv);
+                    boardDiv.appendChild(feedbackDiv);
+                } else {
+                    for (let j = 0; j < 4; j++) {
+                        const slot = document.createElement('div');
+                        slot.className = 'board-slot';
+                        rowDiv.appendChild(slot);
+                    }
+                    boardDiv.appendChild(rowDiv);
+                }
+
+                gameBoards.appendChild(boardDiv);
+            }
+        }
+
+        function endGame(won) {
+            gameOver = true;
+            const messageDiv = document.getElementById('gameMessage');
+            const codePanel = document.getElementById('codePanel');
+
+            if (won) {
+                messageDiv.textContent = `Wygrałeś! Odgadłeś kod w ${guesses.length} próbach!`;
+                messageDiv.className = 'game-message show win';
+            } else {
+                messageDiv.textContent = 'Przegrałeś! Nie udało się odgadnąć kodu w 9 próbach.';
+                messageDiv.className = 'game-message show lose';
+            }
+
+            // Pokaż kod
+            showSecretCode();
+        }
+
+        function showSecretCode() {
+            const codePanel = document.getElementById('codePanel');
+            const slots = codePanel.querySelectorAll('.code-slot');
+            slots.forEach((slot, index) => {
+                slot.style.backgroundImage = `url('obrazki/${COLORS[secretCode[index]]}.png')`;
+            });
+            codePanel.classList.add('show');
+
+            // Wyłącz guziki
+            document.querySelector('.submit-btn').disabled = true;
+            document.querySelectorAll('.color-btn').forEach(btn => btn.style.pointerEvents = 'none');
+            document.querySelectorAll('.guess-slot').forEach(slot => slot.style.pointerEvents = 'none');
+        }
+
+        function startNewGame() {
+            secretCode.length = 0;
+            guesses.length = 0;
+            feedbacks.length = 0;
+            currentGuess = [0, 0, 0, 0];
+            selectedColor = null;
+            gameOver = false;
+
+            document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.color-btn').forEach(btn => btn.style.pointerEvents = 'auto');
+            document.querySelectorAll('.guess-slot').forEach(slot => slot.style.pointerEvents = 'auto');
+            document.querySelector('.submit-btn').disabled = false;
+
+            updateCurrentGuessDisplay();
+            updateBoardDisplay();
+
+            document.getElementById('gameMessage').className = 'game-message';
+            document.getElementById('codePanel').classList.remove('show');
+
+            generateSecretCode();
+        }
+
+        // Początek gry
+        startNewGame();
     </script>
 </body>
 </html>
